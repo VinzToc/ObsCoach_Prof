@@ -1,4 +1,4 @@
-# StatObs – Observation du sportif en EPS (Mes Apps EPS · version enseignant)
+# StatObs – Observation du sportif en EPS (MesAppsEPS Prof · version enseignant)
 
 Application 100 % locale et 100 % hors ligne : aucune donnée n'est envoyée sur Internet. Thème jaune de l'application.
 
@@ -6,10 +6,10 @@ Application 100 % locale et 100 % hors ligne : aucune donnée n'est envoyée sur
 
 | Fichier | Rôle |
 |---|---|
-| `index.html` | Accueil : base élèves Mes Apps EPS, choix des observateurs et pratiquants, activité, observables (avec observables types par activité) |
+| `index.html` | Accueil : base élèves MesAppsEPS Prof, choix des observateurs et pratiquants, activité, observables (avec observables types par activité) |
 | `panneau_saisie.html` | Saisie : un compteur par observable, onglets pour passer d'un pratiquant à l'autre |
 | `statistiques.html` | Radar, synthèse, **bilan du coach** par pratiquant ; enregistrement et export .xlsx |
-| `eps-core.js` | Base partagée « Mes Apps EPS » (v2.2, copie de celle du portail) |
+| `eps-core.js` | Base partagée « MesAppsEPS Prof » (v2.2, copie de celle du portail) |
 | `eps-xlsx.js` | Lecture des sauvegardes StatObs (.xlsx) et partage du fichier exporté |
 | `statobs-bilan.js` | Radar + bilan du coach (référentiel technique par activité) |
 | `statobs.js`, `statobs.css` | Fonctions communes et thème jaune |
@@ -18,10 +18,10 @@ Application 100 % locale et 100 % hors ligne : aucune donnée n'est envoyée sur
 
 ## Base élèves et enregistrement (eps-core.js v2.2)
 
-- La liste des élèves est lue **automatiquement** dans la base Mes Apps EPS du navigateur (même domaine `vinztoc.github.io`) : elle s'importe dans le portail Mes Apps EPS, jamais dans StatObs.
-- Chaque séance est enregistrée dans Mes Apps EPS en **mode « lignes »** (`EPS.addLigne('statobs', …)`) : une ligne par pratiquant et par observateur. Elle apparaît donc aussi dans l'export général du portail.
+- La liste des élèves est lue **automatiquement** dans la base MesAppsEPS Prof du navigateur (même domaine `vinztoc.github.io`) : elle s'importe dans le portail MesAppsEPS Prof, jamais dans StatObs.
+- Chaque séance est enregistrée dans MesAppsEPS Prof en **mode « lignes »** (`EPS.addLigne('statobs', …)`) : une ligne par pratiquant et par observateur. Elle apparaît donc aussi dans l'export général du portail.
 - Bouton **Importer une sauvegarde StatObs (.xlsx)** : fichiers produits par StatObs Élèves ou export général StatObs (plusieurs fichiers à la fois). Seule la feuille « statobs » est lue, la liste des élèves n'est jamais modifiée ; un même fichier importé deux fois ne crée pas de doublon. Rattachement par Nom + Prénom (+ Classe, + Né(e) le si présente) ; les lignes d'élèves introuvables sont signalées.
-- Bouton **Exporter les résultats (.xlsx)** : `StatObs_export_AAAA-MM-JJ.xlsx` (feuilles « Élèves », « statobs », « _meta »), réimportable dans Mes Apps EPS ou dans StatObs sur un autre appareil.
+- Bouton **Exporter les résultats (.xlsx)** : `StatObs_export_AAAA-MM-JJ.xlsx` (feuilles « Élèves », « statobs », « _meta »), réimportable dans MesAppsEPS Prof ou dans StatObs sur un autre appareil.
 
 Colonnes de la feuille « statobs » : Nom, Prénom, Né(e) le, Classe, Date, Heure, Activité, Rôle, Observateur(s), Élève(s) observé(s), Durée, Actions positives / négatives / %, Profil, Point fort, Priorité, Objectifs, Bilan du coach, Observable n / Nb n.
 

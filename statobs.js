@@ -1,5 +1,5 @@
-/* StatObs (Mes Apps EPS, version prof) – fonctions communes : séance en cours,
-   enregistrement dans la base Mes Apps EPS (eps-core.js v2.2, mode « lignes »),
+/* StatObs (MesAppsEPS Prof, version prof) – fonctions communes : séance en cours,
+   enregistrement dans la base MesAppsEPS Prof (eps-core.js v2.2, mode « lignes »),
    import des sauvegardes StatObs (fichiers élèves ou export général), export .xlsx,
    installation PWA. 100 % local. */
 (function () {
@@ -40,7 +40,7 @@
     return o;
   }
 
-  /* Enregistre la séance dans la base Mes Apps EPS : une ligne par pratiquant et par observateur */
+  /* Enregistre la séance dans la base MesAppsEPS Prof : une ligne par pratiquant et par observateur */
   S.saveSession = async f => {
     let ok = 0, fail = 0;
     const jobs = f.joueurs.map(p => [p.id, ligne(f, p.id, 'Pratiquant', { observateurs: who(f.observateurs), observes: p.nom })])
@@ -60,7 +60,7 @@
   };
 
   /* Import d'une sauvegarde StatObs : fichier d'un élève (StatObs Élèves) ou export général StatObs.
-     Seule la feuille « statobs » est lue : la liste des élèves de Mes Apps EPS n'est jamais modifiée. */
+     Seule la feuille « statobs » est lue : la liste des élèves de MesAppsEPS Prof n'est jamais modifiée. */
   S.importSave = async file => {
     const sheets = await EPSXLSX.read(await file.arrayBuffer());
     const n = s => StatObsBilan.norm(s);
@@ -77,7 +77,7 @@
     return { lues: rows.length - 1, ajoutees: after - before, ignorees: r.ign || 0 };
   };
 
-  /* Export .xlsx au format Mes Apps EPS : Élèves + statobs (lignes) + _meta */
+  /* Export .xlsx au format MesAppsEPS Prof : Élèves + statobs (lignes) + _meta */
   S.exportXlsx = async () => {
     const bytes = await EPS.exportXLSX({ apps: [APP] });
     await EPSXLSX.save(new Blob([bytes], { type: EPS.XLSX_MIME }), 'StatObs_export_' + StatObsBilan.dateOf({ id: Date.now() }) + '.xlsx');

@@ -35,7 +35,7 @@
   </div>
 
   <div class="panel" id="dbPanel">
-    <h2>👥 Base élèves Mes Apps EPS</h2>
+    <h2>👥 Base élèves MesAppsEPS Prof</h2>
     <p class="muted" id="dbInfo">Chargement…</p>
     <input type="file" id="saveFile" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" multiple hidden>
     <div class="btn-row"><button type="button" class="btn btn-ghost btn-sm" id="importBtn" style="flex:0 0 auto">📥 Importer une sauvegarde ObsCoach (.xlsx)</button></div>
@@ -164,7 +164,7 @@
     pickers[key] = { render, renderList, close: () => open(false) };
   }
 
-  const EMPTY = 'Aucun élève : importez la liste dans Mes Apps EPS';
+  const EMPTY = 'Aucun élève : importez la liste dans MesAppsEPS Prof';
   makePicker('pickObs', 'obs', 'play', EMPTY, 'le ou les observateurs');
   makePicker('pickPlay', 'play', 'obs', EMPTY, 'le ou les pratiquants');
 
@@ -176,13 +176,13 @@
       ['obs', 'play'].forEach(k => [...sel[k]].forEach(id => { if (!byId.has(id)) sel[k].delete(id); }));
       const m = await EPS.meta(), nc = new Set(students.map(e => e.classe).filter(Boolean)).size;
       $('dbInfo').textContent = students.length
-        ? `✓ ${students.length} élèves · ${nc} classe${nc > 1 ? 's' : ''}, chargés automatiquement depuis Mes Apps EPS` + (m ? ` (mise à jour du ${new Date(m.v).toLocaleDateString('fr-FR')})` : '') + '.'
-        : 'Aucune liste d\'élèves dans Mes Apps EPS sur ce navigateur. Ouvrez le portail Mes Apps EPS (même navigateur, même appareil) et importez-y la liste Pronote : elle apparaîtra ici automatiquement.';
+        ? `✓ ${students.length} élèves · ${nc} classe${nc > 1 ? 's' : ''}, chargés automatiquement depuis MesAppsEPS Prof` + (m ? ` (mise à jour du ${new Date(m.v).toLocaleDateString('fr-FR')})` : '') + '.'
+        : 'Aucune liste d\'élèves dans MesAppsEPS Prof sur ce navigateur. Ouvrez le portail MesAppsEPS Prof (même navigateur, même appareil) et importez-y la liste Pronote : elle apparaîtra ici automatiquement.';
       $('dbPanel').classList.toggle('alert', !students.length);
       pickers.obs.render(); pickers.play.render();
       const n = await S.countSessions();
       $('sessInfo').textContent = n
-        ? `${n} séance${n > 1 ? 's' : ''} enregistrée${n > 1 ? 's' : ''} dans Mes Apps EPS (feuille « statobs », une ligne par élève et par séance).`
+        ? `${n} séance${n > 1 ? 's' : ''} enregistrée${n > 1 ? 's' : ''} dans MesAppsEPS Prof (feuille « statobs », une ligne par élève et par séance).`
         : 'Aucune séance enregistrée pour le moment.';
       $('exportBtn').disabled = !n;
     } catch (err) {

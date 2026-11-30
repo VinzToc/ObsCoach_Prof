@@ -96,14 +96,14 @@
   });
   render();
 
-  /* ── Enregistrement : historique local + résumé dans la base élèves Mes Apps EPS ── */
+  /* ── Enregistrement : historique local + résumé dans la base élèves MesAppsEPS Prof ── */
   const saved = (async () => {
     const box = $('saveMsg');
     try {
       const r = await S.saveSession(f);
-      if (r.ok && !r.fail) { box.className = 'msg ok'; box.textContent = `✓ Séance enregistrée dans Mes Apps EPS pour ${r.ok} élève${r.ok > 1 ? 's' : ''} (feuille « statobs »).`; }
-      else if (r.ok) { box.className = 'msg warn'; box.textContent = `Séance enregistrée pour ${r.ok} élève(s) ; ${r.fail} introuvable(s) dans la base Mes Apps EPS (liste réimportée entre-temps ?).`; }
-      else { box.className = 'msg err'; box.textContent = 'Enregistrement impossible : élèves introuvables dans la base Mes Apps EPS (liste réimportée entre-temps ?).'; }
+      if (r.ok && !r.fail) { box.className = 'msg ok'; box.textContent = `✓ Séance enregistrée dans MesAppsEPS Prof pour ${r.ok} élève${r.ok > 1 ? 's' : ''} (feuille « statobs »).`; }
+      else if (r.ok) { box.className = 'msg warn'; box.textContent = `Séance enregistrée pour ${r.ok} élève(s) ; ${r.fail} introuvable(s) dans la base MesAppsEPS Prof (liste réimportée entre-temps ?).`; }
+      else { box.className = 'msg err'; box.textContent = 'Enregistrement impossible : élèves introuvables dans la base MesAppsEPS Prof (liste réimportée entre-temps ?).'; }
     } catch (e) {
       box.className = 'msg err'; box.textContent = 'Enregistrement impossible : ' + (e && e.message || e);
     }
