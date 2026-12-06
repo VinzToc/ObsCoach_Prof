@@ -177,7 +177,7 @@
       const m = await EPS.meta(), nc = new Set(students.map(e => e.classe).filter(Boolean)).size;
       $('dbInfo').textContent = students.length
         ? `✓ ${students.length} élèves · ${nc} classe${nc > 1 ? 's' : ''}, chargés automatiquement depuis MesAppsEPS Prof` + (m ? ` (mise à jour du ${new Date(m.v).toLocaleDateString('fr-FR')})` : '') + '.'
-        : 'Aucune liste d\'élèves dans MesAppsEPS Prof sur ce navigateur. Ouvrez le portail MesAppsEPS Prof (même navigateur, même appareil) et importez-y la liste Pronote : elle apparaîtra ici automatiquement.';
+        : 'Aucune liste d\'élèves dans MesAppsEPS Prof sur ce navigateur. Utilisez le bouton « 👥 Import des élèves depuis MesAppsEPS » du bandeau, en haut de l\'écran.';
       $('dbPanel').classList.toggle('alert', !students.length);
       pickers.obs.render(); pickers.play.render();
       const n = await S.countSessions();
@@ -290,6 +290,7 @@
 })();
 </script>
 <script src="nouveautes.js" defer></script>
+<script src="portail-barre.js" data-pdc="prof" defer></script>
 <script src="footer.js" data-pdc="prof" defer></script>
 </body>
 </html>
